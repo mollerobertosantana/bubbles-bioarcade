@@ -15,7 +15,7 @@
 
   <!-- Header / Hero Section -->
   <header class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg">
-    <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="text-center sm:text-left">
         <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-medium mb-3">
           <span>🧬</span> <span>BioMolleCool Presents</span>
@@ -31,22 +31,23 @@
         <div class="text-5xl select-none" role="img" aria-label="Bubble the mini-Maltese">🐶</div>
         <div class="text-sm">
           <p class="font-bold text-white text-base">Bubble says:</p>
-          <p class="text-emerald-50 leading-snug">"Woof! Welcome to my arcade! Click any game below to start playing!"</p>
+          <p class="text-emerald-50 leading-snug">"Woof! Welcome to my arcade! Pick any of my 10 biology games below to start playing!"</p>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full">
+  <main class="max-w-6xl mx-auto px-6 py-8 flex-grow w-full">
     
     <!-- Topic Filter Bar -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
       <div id="filter-buttons" class="flex flex-wrap gap-2">
-        <button onclick="filterGames('All')" data-filter="All" class="filter-btn bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">All Games</button>
+        <button onclick="filterGames('All')" data-filter="All" class="filter-btn bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">All Games (10)</button>
+        <button onclick="filterGames('Human Systems')" data-filter="Human Systems" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Human Systems</button>
+        <button onclick="filterGames('Classification')" data-filter="Classification" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Classification</button>
+        <button onclick="filterGames('Genetics')" data-filter="Genetics" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Genetics</button>
         <button onclick="filterGames('General Biology')" data-filter="General Biology" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">General Biology</button>
-        <button onclick="filterGames('Cell Biology')" data-filter="Cell Biology" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Cell Biology</button>
-        <button onclick="filterGames('Human Anatomy')" data-filter="Human Anatomy" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Human Anatomy</button>
       </div>
       <p id="game-count" class="text-sm text-slate-500 font-medium"></p>
     </div>
@@ -60,97 +61,4 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-emerald-100 py-6 mt-12">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500 gap-2">
-      <p>Bubble's BioArcade • BioMolleCool Learning Hub</p>
-      <p class="font-semibold tracking-wider text-emerald-700 text-xs">LIFELONGLEARNER</p>
-    </div>
-  </footer>
-
-  <!-- Game Data & Rendering Script -->
-  <script>
-    // ==========================================
-    // EDIT THIS LIST TO ADD OR UPDATE YOUR GAMES
-    // ==========================================
-    const games = [
-      {
-        title: "BioQuest: Trivia & Word Guess",
-        topic: "General Biology",
-        icon: "🔬",
-        color: "from-emerald-400 to-teal-500",
-        description: "Test your biology mastery with rapid-fire trivia and guess hidden science terms with Bubble!",
-        url: "../bioquest/" // Points to https://mollerobertosantana.github.io/bioquest/
-      },
-      {
-        title: "Cell Explorer (Coming Soon)",
-        topic: "Cell Biology",
-        icon: "🦠",
-        color: "from-sky-400 to-indigo-500",
-        description: "Identify organelles and match their functions inside plant and animal cells.",
-        url: "#" // Replace "#" with "../your-repo-name/" when ready
-      },
-      {
-        title: "Circulatory & Nephron Challenge",
-        topic: "Human Anatomy",
-        icon: "🫀",
-        color: "from-rose-400 to-orange-500",
-        description: "Trace blood flow through the heart and master kidney filtration step by step.",
-        url: "#" // Replace "#" with "../your-repo-name/" when ready
-      }
-    ];
-
-    const grid = document.getElementById('games-grid');
-    const countLabel = document.getElementById('game-count');
-
-    function renderGames(filter = 'All') {
-      const filtered = filter === 'All' 
-        ? games 
-        : games.filter(g => g.topic === filter);
-
-      countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'game' : 'games'}`;
-
-      grid.innerHTML = filtered.map(game => {
-        const isComingSoon = game.url === "#";
-        return `
-          <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
-            <div class="h-32 bg-gradient-to-br ${game.color} flex items-center justify-center text-6xl shadow-inner">
-              ${game.icon}
-            </div>
-            <div class="p-6 flex-grow flex flex-col">
-              <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">
-                ${game.topic}
-              </span>
-              <h2 class="text-xl font-bold text-slate-800 mb-2">${game.title}</h2>
-              <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">
-                ${game.description}
-              </p>
-              ${isComingSoon 
-                ? `<button disabled class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-400 font-semibold text-sm cursor-not-allowed">In Development</button>`
-                : `<a href="${game.url}" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2">
-                    <span>Play Now</span>
-                    <span>→</span>
-                  </a>`
-              }
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function filterGames(topic) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === topic) {
-          btn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-emerald-100');
-          btn.classList.add('bg-emerald-600', 'text-white');
-        } else {
-          btn.classList.remove('bg-emerald-600', 'text-white');
-          btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-emerald-100');
-        }
-      });
-      renderGames(topic);
-    }
-
-    // Initial render
-    renderGames();
-  </script>
-</body>
-</html>
+    <div class="max-w-6xl mx
