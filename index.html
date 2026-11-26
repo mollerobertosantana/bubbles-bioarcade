@@ -43,22 +43,159 @@
     <!-- Topic Filter Bar -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
       <div id="filter-buttons" class="flex flex-wrap gap-2">
-        <button onclick="filterGames('All')" data-filter="All" class="filter-btn bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">All Games (10)</button>
-        <button onclick="filterGames('Human Systems')" data-filter="Human Systems" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Human Systems</button>
-        <button onclick="filterGames('Classification')" data-filter="Classification" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Classification</button>
-        <button onclick="filterGames('Genetics')" data-filter="Genetics" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Genetics</button>
-        <button onclick="filterGames('General Biology')" data-filter="General Biology" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">General Biology</button>
+        <button onclick="filterGames('All', this)" class="filter-btn bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">All Games (10)</button>
+        <button onclick="filterGames('Human Systems', this)" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Human Systems</button>
+        <button onclick="filterGames('Classification', this)" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Classification</button>
+        <button onclick="filterGames('Genetics', this)" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">Genetics</button>
+        <button onclick="filterGames('General Biology', this)" class="filter-btn bg-white text-slate-600 hover:bg-emerald-100 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">General Biology</button>
       </div>
-      <p id="game-count" class="text-sm text-slate-500 font-medium"></p>
+      <p id="game-count" class="text-sm text-slate-500 font-medium">Showing 10 games</p>
     </div>
 
     <!-- Game Cards Grid -->
     <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Cards are automatically generated from the list below -->
-    </div>
 
+      <!-- 1. The BioQuest -->
+      <div data-topic="General Biology" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-6xl shadow-inner">🔬</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">General Biology</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The BioQuest</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Test your biology mastery with rapid-fire trivia and guess hidden science terms alongside Bubble!</p>
+          <a href="https://mollerobertosantana.github.io/BioQuest/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 2. The BreathQuest -->
+      <div data-topic="Human Systems" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center text-6xl shadow-inner">🫁</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Human Systems</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The BreathQuest</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Explore the human respiratory system, gas exchange, and breathing mechanics in an interactive quest.</p>
+          <a href="https://mollerobertosantana.github.io/TheBreathQuest/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 3. The Circulatory System -->
+      <div data-topic="Human Systems" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-6xl shadow-inner">🫀</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Human Systems</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The Circulatory System</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Join Bubble to trace blood flow through the heart, arteries, veins, and capillaries.</p>
+          <a href="https://mollerobertosantana.github.io/Bubble_CirculatorySystem/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 4. The Tummy Trek Game -->
+      <div data-topic="Human Systems" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-6xl shadow-inner">🥗</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Human Systems</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The Tummy Trek Game</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Journey through the human digestive tract and master enzymes and nutrient absorption.</p>
+          <a href="https://mollerobertosantana.github.io/TummyTrekGame/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 5. The Excretion Quest -->
+      <div data-topic="Human Systems" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-6xl shadow-inner">💧</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Human Systems</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The Excretion Quest</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Dive into kidney anatomy, nephron filtration, and human excretory organs.</p>
+          <a href="https://mollerobertosantana.github.io/ExcretionQuest/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 6. The Excretion Quest (Bilingual) -->
+      <div data-topic="Human Systems" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-6xl shadow-inner">🌐</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Human Systems</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The Excretion Quest (Bilingual)</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Bilingual edition (English & Bahasa Indonesia) of the human excretory system challenge.</p>
+          <a href="https://mollerobertosantana.github.io/ExcretoryQuestBilingual/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 7. The KingdomQuest -->
+      <div data-topic="Classification" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-6xl shadow-inner">👑</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Classification</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The KingdomQuest</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Classify living organisms across the five kingdoms of life from Monera to Animalia.</p>
+          <a href="https://mollerobertosantana.github.io/KingdomQuest/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 8. Petualangan 5 Kingdom -->
+      <div data-topic="Classification" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-lime-500 to-green-600 flex items-center justify-center text-6xl shadow-inner">🌿</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Classification</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">Petualangan 5 Kingdom</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Edisi Bahasa Indonesia: Jelajahi klasifikasi makhluk hidup dan ciri-ciri lima kingdom.</p>
+          <a href="https://mollerobertosantana.github.io/Petualangan5Kingdom/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 9. The Classification Quest -->
+      <div data-topic="Classification" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-6xl shadow-inner">🧬</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Classification</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">The Classification Quest</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Master taxonomy ranks, binomial nomenclature, and dichotomous keys.</p>
+          <a href="https://mollerobertosantana.github.io/ClassificationQuest/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+      <!-- 10. MonoDiHybrid Crossing Game -->
+      <div data-topic="Genetics" class="game-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col border border-emerald-100">
+        <div class="h-32 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-6xl shadow-inner">🫛</div>
+        <div class="p-6 flex-grow flex flex-col">
+          <span class="inline-block self-start text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Genetics</span>
+          <h2 class="text-xl font-bold text-slate-800 mb-2">MonoDiHybrid Crossing Game</h2>
+          <p class="text-slate-600 text-sm flex-grow mb-6 leading-relaxed">Practice Mendelian genetics, Punnett squares, and monohybrid & dihybrid trait crosses.</p>
+          <a href="https://mollerobertosantana.github.io/MonoDiHybridGame/" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-center text-sm shadow-sm transition flex items-center justify-center gap-2"><span>Play Now</span><span>→</span></a>
+        </div>
+      </div>
+
+    </div>
   </main>
 
   <!-- Footer -->
   <footer class="bg-white border-t border-emerald-100 py-6 mt-12">
-    <div class="max-w-6xl mx
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500 gap-2">
+      <p>Bubble's BioArcade • BioMolleCool Learning Hub</p>
+      <p class="font-semibold tracking-wider text-emerald-700 text-xs">LIFELONGLEARNER</p>
+    </div>
+  </footer>
+
+  <script>
+    function filterGames(topic, activeBtn) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white');
+        btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-emerald-100');
+      });
+      activeBtn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-emerald-100');
+      activeBtn.classList.add('bg-emerald-600', 'text-white');
+
+      let visibleCount = 0;
+      document.querySelectorAll('.game-card').forEach(card => {
+        if (topic === 'All' || card.dataset.topic === topic) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('game-count').textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'game' : 'games'}`;
+    }
+  </script>
+</body>
+</html>
